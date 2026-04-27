@@ -2,6 +2,7 @@ package com.xhh.aicodehelperxhh.controller;
 
 
 import com.xhh.aicodehelperxhh.ai.AiCodeHelperService;
+import com.xhh.aicodehelperxhh.ai.annotation.MyPointCutAnnotation;
 import dev.langchain4j.service.UserMessage;
 import jakarta.annotation.Resource;
 import org.springframework.http.codec.ServerSentEvent;
@@ -19,6 +20,7 @@ public class AiController {
     private AiCodeHelperService aiCodeHelperService;
 
     @GetMapping("/chat")
+    @MyPointCutAnnotation(value = "controller≤„¥Ú”°»’÷æ:")
     public Flux<ServerSentEvent<String>> chat(int memoryId, String userMessage) {
         return aiCodeHelperService.chatStream(memoryId, userMessage).
                 map(chunk -> ServerSentEvent.<String>builder().
