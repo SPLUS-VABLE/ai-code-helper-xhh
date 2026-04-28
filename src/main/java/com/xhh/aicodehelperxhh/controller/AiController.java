@@ -20,7 +20,7 @@ public class AiController {
     private AiCodeHelperService aiCodeHelperService;
 
     @GetMapping("/chat")
-    @MyPointCutAnnotation(value = "controller²ã´òÓ¡ÈÕÖ¾:")
+    @MyPointCutAnnotation(value = "controllerå±‚æ‰“å°æ—¥å¿—:")
     public Flux<ServerSentEvent<String>> chat(int memoryId, String userMessage) {
         return aiCodeHelperService.chatStream(memoryId, userMessage).
                 map(chunk -> ServerSentEvent.<String>builder().
